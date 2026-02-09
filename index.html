@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Arianna Belén 💖</title>
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        font-family:'Arial', sans-serif;
+        background:linear-gradient(135deg, #ffafbd, #ffc3a0);
+        overflow:hidden;
+        text-align:center;
+    }
+    h1{
+        color:#fff;
+        font-size:42px;
+        text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+    }
+    p{
+        color:#fff;
+        font-size:20px;
+        max-width:300px;
+    }
+    button{
+        padding:15px 30px;
+        font-size:20px;
+        margin:15px;
+        border:none;
+        border-radius:30px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+    #si{
+        background:#ff4d6d;
+        color:white;
+    }
+    #si:hover{
+        transform:scale(1.1);
+    }
+    #no{
+        background:#999;
+        color:white;
+        position:absolute;
+    }
+    .heart{
+        position:absolute;
+        font-size:24px;
+        animation:float 5s linear infinite;
+    }
+    @keyframes float{
+        0%{transform:translateY(100vh); opacity:1;}
+        100%{transform:translateY(-10vh); opacity:0;}
+    }
+</style>
+</head>
+<body>
+
+<h1>💘 Arianna Belén 💘</h1>
+<p>
+Entre risas, momentos bonitos y un poquito de locura…  
+¿te gustaría ser mi San Valentín? 🌹
+</p>
+
+<button id="si" onclick="aceptar()">¡Sí, obvio! 😍</button>
+<button id="no" onmouseover="mover()">No 🙄</button>
+
+<audio id="musica" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c5e6b6d7f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+// iniciar música con interacción
+document.body.addEventListener("click", () => {
+    musica.play();
+}, { once:true });
+
+function aceptar(){
+    document.body.innerHTML = `
+        <h1>🥰 Sabía que dirías que sí 💖</h1>
+        <p>
+        Prometo risas, detalles bonitos  
+        y hacer de este San Valentín algo especial 🌹
+        </p>
+        <h1>❤️✨</h1>
+    `;
+}
+
+function mover(){
+    let boton = document.getElementById("no");
+    boton.style.top = Math.random()*80 + "vh";
+    boton.style.left = Math.random()*80 + "vw";
+}
+
+// corazones flotando
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}, 400);
+</script>
+
+</body>
+</html>
